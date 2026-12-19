@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiYu — Ruang Konseling BK & Obrolan Interaktif dengan Abiyyu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            forest: '#1D2F27',
+            sage: '#2C4238',
+            linen: '#F5EFE6',
+            sand: '#E8DEC8',
+            eucalyptus: '#D7E0D9',
+            stone: '#C9C2B2',
+            olive: '#5A6150',
+            espresso: '#1E1D1A',
+            terracotta: '#B56E52'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-serene: cubic-bezier(0.22, 1, 0.36, 1);
+      --pond-deep: #131F1B;
+      --pond-surface: #1B2C26;
+      --moss-sage: #2C4038;
+      --moss-light: #4F685C;
+      --lotus-cream: #F3EFE7;
+      --mist-sage: #E3EAE4;
+      --sand-linen: #ECE8DF;
+      --terracotta: #B97156;
+    }
+
+    /* Gestur tubuh & tangan halus (lebih hidup & ekspresif) */
+    #abiyyuTorsoGroup,
+    #abiyyuHandGroup,
+    #abiyyuRightHandGroup {
+      transition: transform 0.85s var(--ease-serene), opacity 0.55s ease;
+      transform-origin: 180px 360px;
+    }
+    @keyframes gentleNod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(4px) rotate(1.4deg); }
+      70% { transform: translateY(1px) rotate(-1deg); }
+    }
+    @keyframes torsoTalk {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3.5px) scale(1.015); }
+    }
+    @keyframes waveArm {
+      0%, 100% { transform: translateY(-10px) rotate(-4deg); }
+      50% { transform: translateY(-18px) rotate(-12deg); }
+    }
+    @keyframes empathyHold {
+      0%, 100% { transform: translate(6px, -6px) rotate(2deg); }
+      50% { transform: translate(8px, -10px) rotate(4deg); }
+    }
+    .is-speaking-nod #abiyyuHeadGroup {
+      animation: gentleNod 2.2s ease-in-out infinite;
+    }
+    .is-speaking-nod #abiyyuTorsoGroup {
+      animation: torsoTalk 2.6s ease-in-out infinite;
+    }
+    .gesture-wave #abiyyuHandGroup {
+      animation: waveArm 1.8s ease-in-out infinite;
+    }
+    .gesture-wave #abiyyuRightHandGroup {
+      transform: translateY(-4px) rotate(2deg);
+    }
+    .gesture-think #abiyyuHandGroup {
+      transform: translate(-18px, -24px) rotate(6deg);
+    }
+    .gesture-think #abiyyuRightHandGroup {
+      transform: translate(6px, -8px) rotate(-2deg);
+    }
+    .gesture-warm #abiyyuTorsoGroup {
+      transform: translateY(-4px) scale(1.018);
+    }
+    .gesture-warm #abiyyuHandGroup {
+      animation: empathyHold 3.2s ease-in-out infinite;
+    }
+    .gesture-warm #abiyyuRightHandGroup {
+      transform: translate(-6px, -6px) rotate(-2deg);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--pond-deep);
+      color: #1F2421;
+      overflow-x: hidden;
+    }
+
+    /* Tekstur kertas organik halus */
+    .grain-layer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* Latar permukaan kolam tenang di Hero (#begin) */
+    .hero-pond-bg {
+      background-color: var(--pond-deep);
+      background-image:
+        linear-gradient(180deg, rgba(19, 31, 27, 0.56) 0%, rgba(19, 31, 27, 0.30) 45%, rgba(19, 31, 27, 0.64) 100%),
+        url('81797d01-2c8e-4c99-851f-16c82cde371f.webp'),
+        radial-gradient(ellipse 80% 70% at 50% 45%, #233831 0%, #16241F 60%, #101A17 100%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Permukaan air reflektif & cahaya caustics halus di Hero (#begin) */
+    @keyframes causticDriftA {
+      0%, 100% {
+        transform: translate3d(-3%, -2%, 0) scale(1);
+        opacity: 0.34;
+      }
+      50% {
+        transform: translate3d(4%, 3%, 0) scale(1.09);
+        opacity: 0.5;
+      }
+    }
+    @keyframes causticDriftB {
+      0%, 100% {
+        transform: translate3d(3%, 2%, 0) scale(1.05);
+        opacity: 0.24;
+      }
+      50% {
+        transform: translate3d(-4%, -3%, 0) scale(0.96);
+        opacity: 0.42;
+      }
+    }
+    .water-caustic-a {
+      background:
+        radial-gradient(ellipse 46% 32% at 28% 36%, rgba(179, 201, 190, 0.26) 0%, transparent 70%),
+        radial-gradient(ellipse 42% 28% at 74% 64%, rgba(218, 232, 224, 0.18) 0%, transparent 72%);
+      filter: blur(28px);
+      animation: causticDriftA 18s ease-in-out infinite;
+    }
+    .water-caustic-b {
+      background:
+        radial-gradient(ellipse 52% 26% at 62% 28%, rgba(244, 241, 234, 0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 44% 30% at 32% 72%, rgba(46, 79, 70, 0.45) 0%, transparent 72%);
+      filter: blur(36px);
+      animation: causticDriftB 24s ease-in-out infinite;
+    }
+    .water-vignette {
+      background: radial-gradient(circle at 50% 42%, transparent 32%, rgba(14, 26, 23, 0.58) 100%);
+    }
+
+    /* Animasi scroll-reveal yang tenang & tidak terburu-buru (1.1s - 1.3s) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 1.15s var(--ease-serene), transform 1.25s var(--ease-serene);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Kartu editorial dengan transisi lambat */
+    .editorial-card {
+      transition: transform 0.95s var(--ease-serene), box-shadow 0.95s var(--ease-serene), border-color 0.9s var(--ease-serene);
+    }
+    .editorial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px -20px rgba(29, 47, 39, 0.16);
+    }
+
+    /* Accordion halus */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.85s var(--ease-serene);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-chevron {
+      transition: transform 0.8s var(--ease-serene);
+    }
+    .accordion-item[data-open="true"] .accordion-chevron {
+      transform: rotate(45deg);
+    }
+
+    /* Modal Visual Novel */
+    .vn-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.02);
+      transition: opacity 0.9s var(--ease-serene), transform 0.95s var(--ease-serene);
+    }
+    .vn-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    /* Animasi napas lembut pada karakter Abiyyu */
+    @keyframes idleBreath {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.008); }
+    }
+    .abiyyu-breath {
+      animation: idleBreath 5.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Latar ambien VN yang berubah halus sesuai emosi */
+    .vn-stage {
+      transition: background 1.4s var(--ease-serene);
+    }
+
+    /* Glowing traveling dot pada pill navigation */
+    #scrollDot {
+      transition: left 0.18s ease-out;
+      box-shadow: 0 0 10px 2px rgba(232, 222, 200, 0.85), 0 0 20px rgba(181, 110, 82, 0.55);
+    }
+
+    /* Kustom scrollbar lembut */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #17241E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 222, 200, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Drawer riwayat chat */
+    .history-drawer {
+      transform: translateX(100%);
+      transition: transform 0.8s var(--ease-serene);
+    }
+    .history-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    /* Ruang Obrolan (Visual Novel) — Background Bokeh & Cahaya Teduh */
+    @keyframes bokehFloatA {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.35; }
+      50% { transform: translate3d(28px, -22px, 0) scale(1.12); opacity: 0.55; }
+    }
+    @keyframes bokehFloatB {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); opacity: 0.25; }
+      50% { transform: translate3d(-24px, 18px, 0) scale(0.95); opacity: 0.45; }
+    }
+    .vn-bokeh-a {
+      background: radial-gradient(circle, rgba(179, 201, 190, 0.24) 0%, transparent 70%);
+      filter: blur(42px);
+      animation: bokehFloatA 14s ease-in-out infinite;
+    }
+    .vn-bokeh-b {
+      background: radial-gradient(circle, rgba(185, 113, 86, 0.20) 0%, transparent 70%);
+      filter: blur(48px);
+      animation: bokehFloatB 18s ease-in-out infinite;
+    }
+
+    /* Pose Abiyyu saat Mendengarkan (User sedang mengetik) */
+    #abiyyuHeadGroup {
+      transition: transform 0.65s var(--ease-serene);
+      transform-origin: 180px 250px;
+    }
+    .is-listening-typing #abiyyuHeadGroup {
+      transform: rotate(-3.2deg) translateY(3px);
+    }
+    .is-listening-typing #haloPulse {
+      opacity: 0.22;
+      transform: scale(1.08);
+    }
+    #haloPulse {
+      transition: opacity 0.6s ease, transform 0.9s var(--ease-serene);
+      transform-origin: 180px 180px;
+    }
+
+    /* Gestur tubuh & tangan halus */
+    #abiyyuTorsoGroup,
+    #abiyyuHandGroup {
+      transition: transform 0.85s var(--ease-serene), opacity 0.55s ease;
+      transform-origin: 180px 360px;
+    }
+    @keyframes gentleNod {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(4px) rotate(1.2deg); }
+      70% { transform: translateY(1px) rotate(-0.8deg); }
+    }
+    @keyframes torsoTalk {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.012); }
+    }
+    .is-speaking-nod #abiyyuHeadGroup {
+      animation: gentleNod 2.4s ease-in-out infinite;
+    }
+    .is-speaking-nod #abiyyuTorsoGroup {
+      animation: torsoTalk 2.8s ease-in-out infinite;
+    }
+    .gesture-wave #abiyyuHandGroup {
+      transform: translateY(-10px) rotate(-5deg);
+    }
+    .gesture-think #abiyyuHandGroup {
+      transform: translate(-18px, -22px) rotate(5deg);
+    }
+    .gesture-warm #abiyyuTorsoGroup {
+      transform: translateY(-4px) scale(1.016);
+    }
+    .gesture-warm #abiyyuHandGroup {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+
+    /* Partikel cahaya lembut melayang di ruang obrolan */
+    @keyframes dustFloat {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      20% { opacity: 0.55; }
+      80% { opacity: 0.45; }
+      100% { transform: translate3d(24px, -70px, 0); opacity: 0; }
+    }
+    .vn-dust {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 244, 214, 0.9) 0%, transparent 70%);
+      pointer-events: none;
+      animation: dustFloat var(--dur, 9s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Gelombang suara kecil saat Abiyyu berbicara atau mendengarkan */
+    @keyframes waveBar {
+      0%, 100% { height: 4px; opacity: 0.45; }
+      50% { height: 14px; opacity: 1; }
+    }
+    .typing-wave span {
+      display: inline-block;
+      width: 3px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #4F685C;
+      animation: waveBar 1.1s ease-in-out infinite;
+    }
+    .typing-wave span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-wave span:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Welcome Pop-up Overlay */
+    .welcome-overlay {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease-serene);
+    }
+    .welcome-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .welcome-card {
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.9s var(--ease-serene), opacity 0.9s var(--ease-serene);
+      opacity: 0;
+    }
+    .welcome-overlay.is-open .welcome-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-[#131F1B] text-[#1F2421] antialiased">
+
+  <!-- ==================== 0. TOP NAVBAR TRANSPARAN ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-700 bg-[#131F1B]/35 backdrop-blur-md border-b border-[#F2EFE8]/10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logo BiYu Kiri -->
+      <a href="#begin" class="flex items-center gap-2.5 group">
+        <svg class="w-7 h-7 text-[#E8DEC8] transition-transform duration-700 group-hover:scale-105" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <ellipse cx="18" cy="24" rx="13" ry="5" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+          <ellipse cx="18" cy="24" rx="7.5" ry="2.8" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8" />
+          <path d="M18 9 C18 9, 14.5 14.5, 14.5 17 C14.5 18.93 16.07 20.5 18 20.5 C19.93 20.5 21.5 18.93 21.5 17 C21.5 14.5 18 9 18 9 Z" fill="#F2EFE8" fill-opacity="0.88" />
+        </svg>
+        <span class="font-serif text-2xl sm:text-[26px] tracking-wide text-[#F2EFE8]">BiYu</span>
+      </a>
+
+      <!-- Menu Horizontal Kanan -->
+      <nav aria-label="Navigasi atas" class="hidden md:flex items-center gap-7 lg:gap-8 text-[13px] tracking-wide text-[#F2EFE8]/85">
+        <a href="#begin" class="hover:text-[#F2EFE8] transition duration-500">Mulai</a>
+        <a href="#courses" class="hover:text-[#F2EFE8] transition duration-500">Layanan</a>
+        <a href="#approach" class="hover:text-[#F2EFE8] transition duration-500">Pendekatan</a>
+        <a href="#book" class="hover:text-[#F2EFE8] transition duration-500">Daftar</a>
+        <button
+          type="button"
+          class="open-vn-btn px-4 py-1.5 rounded-full bg-[#B97156]/90 hover:bg-[#C67E63] text-[#F2EFE8] text-xs font-medium tracking-wide transition duration-500 border border-[#F2EFE8]/15"
+        >
+          Ngobrol
+        </button>
+      </nav>
+
+      <!-- Tombol Ngobrol Mobile -->
+      <button
+        type="button"
+        class="open-vn-btn md:hidden px-4 py-1.5 rounded-full bg-[#B97156]/90 text-[#F2EFE8] text-xs font-medium tracking-wide border border-[#F2EFE8]/15"
+      >
+        Ngobrol
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 1. #begin — HERO WATER SURFACE (KOLAM TENANG & TERATAI) ==================== -->
+  <section
+    id="begin"
+    data-nav="begin"
+    class="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 pt-28 pb-32 text-center text-[#F2EFE8] overflow-hidden grain-layer hero-pond-bg"
+  >
+    <!-- Soft drifting caustic light layers (reflective calm water surface) -->
+    <div class="water-caustic-a pointer-events-none absolute -inset-16 z-0" aria-hidden="true"></div>
+    <div class="water-caustic-b pointer-events-none absolute -inset-16 z-0" aria-hidden="true"></div>
+
+    <!-- Subtle depth vignette -->
+    <div class="water-vignette pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+    <!-- Interactive HTML5 Canvas Water Ripple Effect (pointer-events: none) -->
+    <canvas
+      id="rippleCanvas"
+      class="absolute inset-0 w-full h-full pointer-events-none z-0"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Center Hero Copy (Persis Mockup) -->
+    <div class="relative z-10 max-w-3xl mx-auto space-y-6 reveal is-visible">
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-normal tracking-tight leading-[1.06] text-[#F2EFE8] drop-shadow-sm">
+        Menenangkan Pikiran,<br />
+        Menemukan Kedamaian.
+      </h1>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base md:text-lg text-[#F2EFE8]/88 font-light leading-relaxed drop-shadow-sm">
+        Ruang Bimbingan &amp; Konseling (BK) yang aman untuk didengar tanpa dihakimi.<br class="hidden sm:inline" />
+        Bersama konselor Abiyyu, temukan arah pribadi, sosial, belajar, dan karier.
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <button
+          type="button"
+          id="heroStartChatBtn"
+          class="open-vn-btn w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#B97156] hover:bg-[#C67E63] text-[#F2EFE8] text-xs sm:text-sm font-medium tracking-wide shadow-lg border border-[#F2EFE8]/15 transition duration-700"
+        >
+          Mulai Mengobrol dengan Abiyyu
+        </button>
+        <a
+          href="#courses"
+          class="w-full sm:w-auto px-7 sm:px-8 py-3.5 rounded-xl bg-[#4F685C]/80 hover:bg-[#4F685C]/95 backdrop-blur-sm border border-[#F2EFE8]/25 text-[#F2EFE8] text-xs sm:text-sm font-medium tracking-wide shadow-lg transition duration-700"
+        >
+          Lihat Layanan BK
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. #courses — LAYANAN BIMBINGAN & KONSELING (BK) ==================== -->
+  <section
+    id="courses"
+    data-nav="courses"
+    class="relative bg-[#F3EFE7] text-[#1F2F29] py-28 sm:py-36 px-6 sm:px-10 overflow-hidden grain-layer"
+  >
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="max-w-2xl mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#4F685C] mb-3">Layanan Bimbingan &amp; Konseling (BK)</p>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.08] text-[#1F2F29]">
+          Tiga layanan utama <span class="italic text-[#4F685C]">pendampingan BK</span>
+        </h2>
+        <p class="text-sm sm:text-base text-[#495B54] mt-5 leading-relaxed">
+          Layanan BK hadir bukan hanya saat ada masalah, tetapi untuk mendukung perkembangan pribadi, sosial, belajar, dan kariermu secara optimal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+        <!-- Layanan 01 -->
+        <article class="reveal editorial-card bg-[#FAF8F3] rounded-3xl border border-[#22332D]/[0.08] p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#5C7067] pb-5 border-b border-[#22332D]/[0.08]">
+              <span>01</span>
+              <span>Privat &middot; 45–60 Menit</span>
+            </div>
+            <h3 class="font-serif text-3xl font-normal mt-6 text-[#22332D]">
+              Konseling Individual
+            </h3>
+            <p class="text-sm text-[#4A5C55] mt-3.5 leading-relaxed">
+              Sesi tatap muka atau daring satu lawan satu bersama Abiyyu untuk membantu mengentaskan masalah pribadi, sosial, belajar, atau karier secara tuntas dan rahasia.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-[#4F635B]">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Dijamin asas kerahasiaan</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Daring (Video) atau Tatap Muka</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Pendampingan empatik &amp; terarah</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-session="Konseling Individual (Privat · 45–60 Menit)"
+            class="select-session-btn mt-9 w-full py-3.5 px-5 rounded-full border border-[#2C4038]/20 text-xs uppercase tracking-[0.18em] font-medium text-[#1F2F29] hover:bg-[#2C4038] hover:text-[#F3EFE7] transition duration-700 flex items-center justify-between"
+          >
+            <span>Pilih Sesi Ini</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Layanan 02 -->
+        <article class="reveal editorial-card bg-[#FAF8F3] rounded-3xl border border-[#22332D]/[0.08] p-8 flex flex-col justify-between" style="transition-delay: 140ms;">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#5C7067] pb-5 border-b border-[#22332D]/[0.08]">
+              <span>02</span>
+              <span>Kelompok &middot; 60–90 Menit</span>
+            </div>
+            <h3 class="font-serif text-3xl font-normal mt-6 text-[#22332D]">
+              Bimbingan / Konseling Kelompok
+            </h3>
+            <p class="text-sm text-[#4A5C55] mt-3.5 leading-relaxed">
+              Memanfaatkan dinamika kelompok yang suportif untuk mengembangkan keterampilan komunikasi, empati, kepercayaan diri, dan pemecahan masalah bersama.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-[#4F635B]">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#6E8B80]"></span> Suasana hangat &amp; saling mendukung</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#6E8B80]"></span> Melatih komunikasi &amp; empati sosial</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#6E8B80]"></span> Berbagi sesuai kenyamananmu</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-session="Bimbingan / Konseling Kelompok (60–90 Menit)"
+            class="select-session-btn mt-9 w-full py-3.5 px-5 rounded-full border border-[#2C4038]/20 text-xs uppercase tracking-[0.18em] font-medium text-[#1F2F29] hover:bg-[#2C4038] hover:text-[#F3EFE7] transition duration-700 flex items-center justify-between"
+          >
+            <span>Pilih Sesi Ini</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Layanan 03 -->
+        <article class="reveal editorial-card bg-[#FAF8F3] rounded-3xl border border-[#22332D]/[0.08] p-8 flex flex-col justify-between" style="transition-delay: 280ms;">
+          <div>
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#5C7067] pb-5 border-b border-[#22332D]/[0.08]">
+              <span>03</span>
+              <span>Klasikal &middot; Konsultasi</span>
+            </div>
+            <h3 class="font-serif text-3xl font-normal mt-6 text-[#22332D]">
+              Bimbingan Belajar &amp; Karier
+            </h3>
+            <p class="text-sm text-[#4A5C55] mt-3.5 leading-relaxed">
+              Pendampingan terarah untuk perencanaan studi lanjut, eksplorasi minat dan bakat, strategi belajar efektif, serta manajemen waktu yang sehat.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-[#4F635B]">
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Perencanaan studi lanjut &amp; jurusan</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Pemetaan minat, bakat &amp; potensi</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5F55]"></span> Strategi belajar &amp; manajemen waktu</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            data-session="Bimbingan Belajar & Karier (Klasikal/Konsultasi)"
+            class="select-session-btn mt-9 w-full py-3.5 px-5 rounded-full border border-[#2C4038]/20 text-xs uppercase tracking-[0.18em] font-medium text-[#1F2F29] hover:bg-[#2C4038] hover:text-[#F3EFE7] transition duration-700 flex items-center justify-between"
+          >
+            <span>Pilih Sesi Ini</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. #approach — ASAS & PRINSIP BK (SAGE MIST) ==================== -->
+  <section
+    id="approach"
+    data-nav="approach"
+    class="relative bg-[#E4EBE6] text-[#1F2F29] py-28 sm:py-36 px-6 sm:px-10 overflow-hidden grain-layer"
+  >
+    <div class="max-w-5xl mx-auto relative z-10 space-y-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end reveal">
+        <div class="lg:col-span-7">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#4F685C] mb-3">Asas &amp; Prinsip BK</p>
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal leading-[1.08] text-[#1F2F29]">
+            Berlandaskan etika, <span class="italic text-[#4F685C]">aman dan sukarela</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-base text-[#495B54] leading-relaxed">
+            Setiap layanan Bimbingan dan Konseling di BiYu berpegang teguh pada asas profesional BK agar kamu merasa nyaman, dihormati, dan berdaya mengambil keputusan sendiri.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Asas Utama BK -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <div class="rounded-3xl bg-[#FAF8F3] border border-[#22332D]/[0.08] p-8">
+          <span class="text-xs uppercase tracking-[0.22em] text-[#5C7067]">01</span>
+          <h3 class="font-serif text-2xl sm:text-3xl mt-4 text-[#22332D]">Asas Kerahasiaan</h3>
+          <p class="text-sm text-[#4A5C55] mt-3 leading-relaxed">
+            Seluruh cerita, data pribadi, dan isi percakapanmu dijaga kerahasiaannya secara ketat dan tidak disebarkan tanpa persetujuanmu.
+          </p>
+        </div>
+        <div class="rounded-3xl bg-[#FAF8F3] border border-[#22332D]/[0.08] p-8">
+          <span class="text-xs uppercase tracking-[0.22em] text-[#5C7067]">02</span>
+          <h3 class="font-serif text-2xl sm:text-3xl mt-4 text-[#22332D]">Asas Kesukarelaan</h3>
+          <p class="text-sm text-[#4A5C55] mt-3 leading-relaxed">
+            Konseling berjalan tanpa paksaan. Kamu hadir atas keinginan sendiri dan bebas memilih topik atau mengambil jeda kapan saja.
+          </p>
+        </div>
+        <div class="rounded-3xl bg-[#FAF8F3] border border-[#22332D]/[0.08] p-8">
+          <span class="text-xs uppercase tracking-[0.22em] text-[#5C7067]">03</span>
+          <h3 class="font-serif text-2xl sm:text-3xl mt-4 text-[#22332D]">Asas Keterbukaan &amp; Kemandirian</h3>
+          <p class="text-sm text-[#4A5C55] mt-3 leading-relaxed">
+            Kamu didorong untuk terbuka dan jujur pada diri sendiri, lalu dibimbing menemukan keputusan yang mandiri dan bertanggung jawab.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Seputar Layanan BK -->
+      <div class="max-w-3xl mx-auto pt-4 reveal">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#4C645A] mb-5">Pertanyaan Seputar Layanan BK</p>
+        <div class="rounded-3xl bg-[#FAF8F3] border border-[#22332D]/[0.08] divide-y divide-[#22332D]/[0.08] px-6 sm:px-8">
+          <div class="accordion-item" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif text-2xl text-[#22332D]">Apakah datang ke konseling BK berarti saya sedang bermasalah atau nakal?</span>
+              <span class="accordion-chevron text-2xl font-light text-[#3B5F55] leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pb-6 text-sm text-[#4A5C55] leading-relaxed">
+                  Sama sekali tidak. Itu hanya stigma lama. Layanan BK terbuka untuk siapa saja yang ingin mengenal diri lebih baik, merencanakan jurusan/karier, belajar mengatur waktu, atau sekadar butuh teman cerita yang aman.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif text-2xl text-[#22332D]">Bagaimana kerahasiaan cerita saya dijamin?</span>
+              <span class="accordion-chevron text-2xl font-light text-[#3B5F55] leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pb-6 text-sm text-[#4A5C55] leading-relaxed">
+                  Sesuai Asas Kerahasiaan dalam kode etik BK, konselor wajib menjaga seluruh informasi pribadimu. Pada halaman demo ini pun, formulir pratinjau jadwal dan obrolan interaktif berjalan sepenuhnya di perangkatmu tanpa mengirim data ke server.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-6 flex items-center justify-between text-left gap-4">
+              <span class="font-serif text-2xl text-[#22332D]">Bagaimana cara menjadwalkan sesi bersama Abiyyu?</span>
+              <span class="accordion-chevron text-2xl font-light text-[#3B5F55] leading-none">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p class="pb-6 text-sm text-[#4A5C55] leading-relaxed">
+                  Kamu cukup menggulir ke bagian <strong>Daftar</strong>, memilih jenis layanan BK, topik utama (Pribadi, Sosial, Belajar, atau Karier), dan waktu preferensi. Kamu juga bisa mengobrol ringan dulu lewat tombol <strong>Ngobrol</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. #book — DAFTAR & JADWAL KONSELING BK ==================== -->
+  <section
+    id="book"
+    data-nav="book"
+    class="relative bg-[#1B2C26] text-[#F2EFE8] pt-28 pb-36 px-6 sm:px-10 overflow-hidden grain-layer"
+  >
+    <div class="max-w-4xl mx-auto relative z-10 space-y-12">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-[#B3C9BE]">Daftar &amp; Jadwal Konseling BK</p>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-normal mt-3 leading-[1.08] text-[#F2EFE8]">
+          Pratinjau <span class="italic text-[#B3C9BE]">jadwal sesi BK</span>
+        </h2>
+        <p class="text-sm sm:text-base text-[#F4F1EA]/75 mt-4 leading-relaxed">
+          Pilih layanan BK, topik utama, dan waktu yang terasa paling pas. Formulir ini menampilkan pratinjau lokal langsung di layarmu tanpa mengirim atau menyimpan data.
+        </p>
+      </div>
+
+      <!-- Form Pratinjau Jadwal -->
+      <div class="max-w-2xl mx-auto bg-[#233A34]/85 border border-[#B3C9BE]/16 rounded-[2rem] p-7 sm:p-10 shadow-2xl reveal">
+        <form id="bookingForm" class="space-y-5">
+          <div>
+            <label for="bookName" class="block text-[11px] uppercase tracking-[0.2em] text-[#B3C9BE] mb-2">
+              Nama Panggilan
+            </label>
+            <input
+              id="bookName"
+              type="text"
+              placeholder="Contoh: Dita"
+              class="w-full rounded-xl bg-[#162724] border border-[#B3C9BE]/20 px-4 py-3.5 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 focus:outline-none focus:border-[#C8A27C]"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bookSession" class="block text-[11px] uppercase tracking-[0.2em] text-[#B3C9BE] mb-2">
+                Pilihan Layanan BK
+              </label>
+              <select
+                id="bookSession"
+                class="w-full rounded-xl bg-[#162724] border border-[#B3C9BE]/20 px-4 py-3.5 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#C8A27C]"
+              >
+                <option value="Konseling Individual (Privat · 45–60 Menit)">Konseling Individual (Privat · 45–60 Menit)</option>
+                <option value="Bimbingan / Konseling Kelompok (60–90 Menit)">Bimbingan / Konseling Kelompok (60–90 Menit)</option>
+                <option value="Bimbingan Belajar & Karier (Klasikal/Konsultasi)">Bimbingan Belajar &amp; Karier (Klasikal/Konsultasi)</option>
+              </select>
+            </div>
+            <div>
+              <label for="bookTopic" class="block text-[11px] uppercase tracking-[0.2em] text-[#B3C9BE] mb-2">
+                Topik Utama (Bidang BK)
+              </label>
+              <select
+                id="bookTopic"
+                class="w-full rounded-xl bg-[#162724] border border-[#B3C9BE]/20 px-4 py-3.5 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#C8A27C]"
+              >
+                <option value="Pribadi">Pribadi</option>
+                <option value="Sosial">Sosial</option>
+                <option value="Belajar">Belajar</option>
+                <option value="Karier">Karier</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="bookTime" class="block text-[11px] uppercase tracking-[0.2em] text-[#B3C9BE] mb-2">
+              Waktu Preferensi
+            </label>
+            <select
+              id="bookTime"
+              class="w-full rounded-xl bg-[#162724] border border-[#B3C9BE]/20 px-4 py-3.5 text-sm text-[#F4F1EA] focus:outline-none focus:border-[#C8A27C]"
+            >
+              <option value="Pagi · 09:00 WIB">Pagi &middot; 09:00 WIB</option>
+              <option value="Siang · 13:30 WIB">Siang &middot; 13:30 WIB</option>
+              <option value="Sore · 16:00 WIB">Sore &middot; 16:00 WIB</option>
+              <option value="Malam · 20:00 WIB">Malam &middot; 20:00 WIB</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="bookNote" class="block text-[11px] uppercase tracking-[0.2em] text-[#B3C9BE] mb-2">
+              Catatan Singkat (Opsional)
+            </label>
+            <textarea
+              id="bookNote"
+              rows="3"
+              placeholder="Sedikit cerita atau hal yang ingin kamu diskusikan bersama Abiyyu..."
+              class="w-full rounded-xl bg-[#162724] border border-[#B3C9BE]/20 px-4 py-3.5 text-sm text-[#F4F1EA] placeholder:text-[#F4F1EA]/35 focus:outline-none focus:border-[#C8A27C] resize-none"
+            ></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button
+              type="submit"
+              class="flex-1 py-3.5 px-6 rounded-full bg-[#B97156] text-[#F2EFE8] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#C67E63] transition duration-700"
+            >
+              Buat Pratinjau Jadwal
+            </button>
+            <button
+              type="button"
+              class="open-vn-btn flex-1 py-3.5 px-6 rounded-full border border-[#B3C9BE]/35 text-[#F2EFE8] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#F2EFE8]/10 transition duration-700"
+            >
+              Ngobrol Dulu dengan Abiyyu
+            </button>
+          </div>
+        </form>
+
+        <!-- Ringkasan Pratinjau Lokal -->
+        <div id="bookingPreviewCard" class="hidden mt-7 pt-7 border-t border-[#B3C9BE]/16">
+          <div class="rounded-2xl bg-[#162724] border border-[#C8A27C]/40 p-6 space-y-3">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.24em]">
+              <span class="text-[#C8A27C]">Pratinjau Lokal</span>
+              <span class="text-[#F4F1EA]/50">Tidak dikirim ke server</span>
+            </div>
+            <h3 id="previewSession" class="font-serif text-2xl sm:text-3xl text-[#F4F1EA]">Konseling Individual (Privat · 45–60 Menit)</h3>
+            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#F4F1EA]/80 pt-1">
+              <div>
+                <dt class="uppercase tracking-[0.16em] text-[#B3C9BE]/65">Nama</dt>
+                <dd id="previewName" class="mt-0.5 font-medium">Sahabat BiYu</dd>
+              </div>
+              <div>
+                <dt class="uppercase tracking-[0.16em] text-[#B3C9BE]/65">Topik BK</dt>
+                <dd id="previewTopic" class="mt-0.5 font-medium">Pribadi</dd>
+              </div>
+              <div>
+                <dt class="uppercase tracking-[0.16em] text-[#B3C9BE]/65">Waktu Preferensi</dt>
+                <dd id="previewTime" class="mt-0.5 font-medium">Pagi &middot; 09:00 WIB</dd>
+              </div>
+            </dl>
+            <p id="previewNoteWrap" class="text-xs text-[#F4F1EA]/70 italic pt-1 border-t border-[#B3C9BE]/14 hidden"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="pt-12 border-t border-[#B3C9BE]/14 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F4F1EA]/60">
+        <p class="font-serif italic text-base text-[#B3C9BE]">BiYu &mdash; Ruang Bimbingan &amp; Konseling (BK).</p>
+        <div class="flex items-center gap-4">
+          <p>&copy; 2026 BiYu oleh Abiyyu</p>
+          <button
+            type="button"
+            class="open-admin-btn text-[10px] uppercase tracking-[0.18em] text-[#B3C9BE]/55 hover:text-[#F2EFE8] transition"
+            title="Panel Admin (Hanya Admin)"
+          >
+            Admin
+          </button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ==================== FLOATING BOTTOM PILL NAV WITH TRAVELING SCROLL DOT ==================== -->
+  <nav
+    aria-label="Navigasi bagian utama"
+    class="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-[96vw]"
+  >
+    <div class="relative rounded-full bg-[#15201B]/88 backdrop-blur-xl border border-[#F5EFE6]/18 shadow-2xl px-2 pt-3 pb-1.5">
+      <!-- Sleek Progress Track & Glowing Traveling Dot -->
+      <div class="absolute top-1.5 left-5 right-5 h-[2px] rounded-full bg-[#F5EFE6]/18 overflow-visible">
+        <div
+          id="scrollDot"
+          class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-[#E8DEC8]"
+          style="left: 0%;"
+          aria-hidden="true"
+        ></div>
+      </div>
+
+      <!-- 4 Indonesian Section Links + Quick Chat Trigger -->
+      <div class="flex items-center gap-0.5 sm:gap-1">
+        <a href="#begin" data-target="begin" class="pill-link px-2.5 sm:px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-medium bg-[#F5EFE6] text-[#15201B] transition duration-500 whitespace-nowrap">
+          Mulai
+        </a>
+        <a href="#courses" data-target="courses" class="pill-link px-2.5 sm:px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-medium text-[#F5EFE6]/72 hover:text-[#F5EFE6] transition duration-500 whitespace-nowrap">
+          Layanan
+        </a>
+        <a href="#approach" data-target="approach" class="pill-link px-2.5 sm:px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-medium text-[#F5EFE6]/72 hover:text-[#F5EFE6] transition duration-500 whitespace-nowrap">
+          Pendekatan
+        </a>
+        <a href="#book" data-target="book" class="pill-link px-2.5 sm:px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-medium text-[#F5EFE6]/72 hover:text-[#F5EFE6] transition duration-500 whitespace-nowrap">
+          Daftar
+        </a>
+        <span class="w-[1px] h-4 bg-[#F5EFE6]/20 mx-0.5 sm:mx-1"></span>
+        <button
+          type="button"
+          class="open-vn-btn px-2.5 sm:px-3.5 py-2 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] font-semibold text-[#E8DEC8] hover:bg-[#E8DEC8]/15 transition duration-500 whitespace-nowrap flex items-center gap-1.5"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B56E52]"></span>
+          <span>Ngobrol</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== VISUAL NOVEL MODAL: MENGOBROL DENGAN ABIYYU ==================== -->
+  <div
+    id="vnOverlay"
+    class="vn-overlay fixed inset-0 z-50 flex flex-col justify-between overflow-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vnTitle"
+  >
+    <!-- Dynamic Ambient Stage Background -->
+    <div
+      id="vnStage"
+      class="vn-stage absolute inset-0"
+      style="background: linear-gradient(155deg, #273832 0%, #1F2B27 52%, #19211D 100%);"
+    ></div>
+
+    <!-- Refined Cozy Cafe / Counseling Room Scenery (Soft Warm Glow & Bokeh) -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <!-- Cahaya matahari sore hangat dari sudut kiri atas -->
+      <div
+        class="absolute -top-32 -left-24 w-[70%] h-[135%] opacity-40"
+        style="background: radial-gradient(ellipse at 20% 25%, rgba(248, 224, 178, 0.42) 0%, rgba(185, 113, 86, 0.14) 38%, transparent 72%); filter: blur(36px);"
+      ></div>
+      <!-- Sorotan jendela miring lembut -->
+      <div
+        class="absolute inset-0 opacity-20"
+        style="background: repeating-linear-gradient(116deg, transparent 0px, transparent 130px, rgba(248, 232, 202, 0.14) 130px, rgba(248, 232, 202, 0.14) 185px); filter: blur(8px);"
+      ></div>
+      <!-- Lampu gantung bokeh hangat di kanan atas -->
+      <div
+        class="absolute top-[12%] right-[16%] w-40 h-40 rounded-full opacity-35"
+        style="background: radial-gradient(circle, rgba(255, 228, 172, 0.6) 0%, rgba(255, 204, 128, 0.18) 45%, transparent 72%); filter: blur(22px);"
+      ></div>
+      <!-- Siluet meja kayu & bayangan lembut di bagian bawah -->
+      <div
+        class="absolute bottom-0 inset-x-0 h-[34%]"
+        style="background: linear-gradient(180deg, transparent 0%, rgba(18, 24, 21, 0.55) 65%, rgba(14, 19, 16, 0.85) 100%);"
+      ></div>
+      <!-- Partikel cahaya melayang (dust motes) -->
+      <span class="vn-dust w-1.5 h-1.5 left-[18%] bottom-[28%]" style="--dur: 11s; --delay: 0s;"></span>
+      <span class="vn-dust w-1 h-1 left-[34%] bottom-[38%]" style="--dur: 9s; --delay: 2s;"></span>
+      <span class="vn-dust w-2 h-2 left-[68%] bottom-[32%]" style="--dur: 13s; --delay: 1s;"></span>
+      <span class="vn-dust w-1 h-1 left-[78%] bottom-[44%]" style="--dur: 10s; --delay: 3.5s;"></span>
+      <span class="vn-dust w-1.5 h-1.5 left-[52%] bottom-[25%]" style="--dur: 12s; --delay: 4s;"></span>
+    </div>
+
+    <!-- Ambient Bokeh & Soft Light Layers -->
+    <div class="vn-bokeh-a pointer-events-none absolute -top-20 left-[12%] w-80 h-80 rounded-full z-0" aria-hidden="true"></div>
+    <div class="vn-bokeh-b pointer-events-none absolute bottom-[18%] right-[10%] w-96 h-96 rounded-full z-0" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 z-0 opacity-20" style="background: radial-gradient(ellipse 65% 40% at 50% 0%, rgba(242,239,232,0.35), transparent 70%);" aria-hidden="true"></div>
+
+    <!-- Top Bar -->
+    <header class="relative z-20 flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/10 bg-black/15 backdrop-blur-md">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-2xl text-[#F5EFE6]">BiYu</span>
+        <span class="text-white/25">|</span>
+        <h2 id="vnTitle" class="text-xs sm:text-sm text-[#E8DEC8] tracking-wide">Mengobrol dengan Abiyyu</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <span
+          id="emotionBadge"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] text-[#F5EFE6]"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-[#D7A282]"></span>
+          <span id="emotionLabel">Tenang &amp; Terbuka</span>
+        </span>
+        <button
+          type="button"
+          class="open-admin-btn px-3 py-1.5 rounded-full border border-white/15 text-[11px] text-[#E8DEC8]/80 hover:bg-white/10 hover:text-white transition"
+          title="Lihat data pendaftar (Hanya Admin)"
+        >
+          Admin
+        </button>
+        <button
+          id="toggleHistoryBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full border border-white/20 text-xs text-[#F5EFE6] hover:bg-white/10 transition"
+        >
+          Riwayat
+        </button>
+        <button
+          id="closeVnBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-full bg-white/15 text-xs text-[#F5EFE6] hover:bg-white/25 transition"
+        >
+          Tutup &times;
+        </button>
+      </div>
+    </header>
+
+    <!-- Center Character Stage (Expressive Inline SVG Portrait of Abiyyu) -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-end px-4 pt-4 pb-2 overflow-hidden">
+      <div id="abiyyuStageWrap" class="abiyyu-breath w-full max-w-[290px] sm:max-w-[330px] md:max-w-[360px] mx-auto select-none">
+        <svg id="abiyyuSvg" viewBox="0 0 360 400" class="w-full h-auto drop-shadow-2xl" role="img" aria-label="Ilustrasi wajah ekspresif Abiyyu">
+          <!-- Soft Halo behind portrait -->
+          <circle id="haloPulse" cx="180" cy="180" r="138" fill="rgba(232,222,200,0.09)" />
+          <circle cx="180" cy="180" r="106" fill="rgba(179,201,190,0.07)" />
+
+          <g id="abiyyuTorsoGroup">
+            <!-- Shoulders & Sage Cardigan -->
+            <path d="M68 400 C70 314, 116 284, 180 284 C244 284, 290 314, 292 400 Z" fill="#5A6E58" />
+            <!-- Cardigan Lapels -->
+            <path d="M138 286 L180 374 L222 286 L204 284 L180 342 L156 284 Z" fill="#475845" />
+            <!-- Subtle Cardigan Texture -->
+            <path d="M108 320 C112 355, 116 385, 120 400" fill="none" stroke="rgba(242,239,232,0.12)" stroke-width="2" />
+            <path d="M252 320 C248 355, 244 385, 240 400" fill="none" stroke="rgba(242,239,232,0.12)" stroke-width="2" />
+            <!-- Inner Cream Collared Shirt -->
+            <path d="M148 284 L180 358 L212 284 Z" fill="#F2EAE0" />
+            <path d="M150 284 L168 308 L180 296 L192 308 L210 284" fill="none" stroke="#D7CEC2" stroke-width="2.5" stroke-linejoin="round" />
+
+            <!-- Neck -->
+            <rect x="158" y="246" width="44" height="48" rx="14" fill="#E3B997" />
+            <path d="M158 256 Q180 272 202 256 L202 246 L158 246 Z" fill="rgba(166,115,82,0.20)" />
+          </g>
+
+          <!-- Head Group (tilts gently when user is typing / nods when speaking) -->
+          <g id="abiyyuHeadGroup">
+            <!-- Ears -->
+            <ellipse cx="114" cy="184" rx="12" ry="18" fill="#DCAC87" />
+            <ellipse cx="246" cy="184" rx="12" ry="18" fill="#DCAC87" />
+
+            <!-- Head / Face -->
+            <rect x="118" y="96" width="124" height="160" rx="58" fill="#F0C9AA" />
+
+            <!-- Soft Blush Cheeks -->
+            <ellipse id="blushLeft" cx="142" cy="202" rx="15" ry="8" fill="#D98A73" opacity="0.22" style="transition: opacity 0.6s ease;" />
+            <ellipse id="blushRight" cx="218" cy="202" rx="15" ry="8" fill="#D98A73" opacity="0.22" style="transition: opacity 0.6s ease;" />
+
+            <!-- Hair (Soft Layered Dark Espresso ala referensi) -->
+            <path d="M108 172 C102 104, 134 66, 182 68 C234 70, 260 106, 252 172 C246 138, 228 116, 200 112 C188 110, 182 118, 178 124 C174 116, 162 110, 148 114 C128 120, 114 142, 108 172 Z" fill="#26211E" />
+            <path d="M126 112 Q156 84 182 108 Q208 84 236 116" fill="none" stroke="#3D3430" stroke-width="5" stroke-linecap="round" opacity="0.55" />
+            <path d="M174 112 Q166 132 152 140" fill="none" stroke="#26211E" stroke-width="6" stroke-linecap="round" />
+            <path d="M188 112 Q196 130 212 138" fill="none" stroke="#26211E" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Eyebrows (Selalu ramah, tidak ada ekspresi marah) -->
+            <g id="abiyyuBrows" fill="none" stroke="#2B2421" stroke-width="3.6" stroke-linecap="round">
+              <path id="browLeft" d="M138 156 Q152 149 166 154" />
+              <path id="browRight" d="M194 154 Q208 149 222 156" />
+            </g>
+
+            <!-- Eyes (with Blink Group & Warm Iris) -->
+            <g id="abiyyuEyes">
+              <ellipse id="eyeLeft" cx="152" cy="176" rx="7" ry="8" fill="#3B2B22" style="transition: ry 0.14s ease, opacity 0.2s ease;" />
+              <circle id="pupilLeft" cx="152" cy="176" r="3.4" fill="#1E1510" />
+              <circle id="shineLeft" cx="154.5" cy="173" r="2.3" fill="#FFFFFF" />
+              <path id="eyeHappyLeft" d="M144 178 Q152 170 160 178" fill="none" stroke="#2B2421" stroke-width="3.2" stroke-linecap="round" opacity="0" style="transition: opacity 0.25s ease;" />
+
+              <ellipse id="eyeRight" cx="208" cy="176" rx="7" ry="8" fill="#3B2B22" style="transition: ry 0.14s ease, opacity 0.2s ease;" />
+              <circle id="pupilRight" cx="208" cy="176" r="3.4" fill="#1E1510" />
+              <circle id="shineRight" cx="210.5" cy="173" r="2.3" fill="#FFFFFF" />
+              <path id="eyeHappyRight" d="M200 178 Q208 170 216 178" fill="none" stroke="#2B2421" stroke-width="3.2" stroke-linecap="round" opacity="0" style="transition: opacity 0.25s ease;" />
+            </g>
+
+            <!-- Kacamata Bulat Tipis (seperti referensi) -->
+            <g fill="none" stroke="#5A4A3C" stroke-width="2.2" opacity="0.88">
+              <circle cx="152" cy="178" r="22" fill="rgba(255,255,255,0.06)" />
+              <circle cx="208" cy="178" r="22" fill="rgba(255,255,255,0.06)" />
+              <path d="M174 176 Q180 171 186 176" />
+              <path d="M116 172 L130 175" />
+              <path d="M244 172 L230 175" />
+            </g>
+
+            <!-- Subtle Nose -->
+            <path d="M180 184 Q184 198 176 202" fill="none" stroke="#C79471" stroke-width="2.4" stroke-linecap="round" />
+
+            <!-- Dynamic Mouth (Open/Close Lip-Sync yang lebih natural) -->
+            <g id="abiyyuMouthGroup">
+              <path id="mouthFill" d="M164 222 Q180 232 196 222" fill="none" />
+              <path id="mouthPath" d="M164 222 Q180 233 196 222" fill="none" stroke="#8C5344" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Hand Gesture Group (Softly moves when resting on chin / greeting) -->
+          <g id="abiyyuHandGroup" opacity="0.96">
+            <!-- Forearm sleeve coming from bottom-left -->
+            <path d="M98 400 L122 308 L156 322 L136 400 Z" fill="#5A6E58" />
+            <!-- Soft Hand resting warmly near chin/jawline -->
+            <path d="M122 310 C118 292, 130 278, 146 278 C160 278, 168 290, 164 304 C162 314, 152 322, 138 320 Z" fill="#EFC7A7" stroke="#D3A27E" stroke-width="2" />
+            <path d="M138 282 Q140 296 138 308" fill="none" stroke="#D3A27E" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+
+          <!-- Right Hand Gesture Group (Balances shoulder/arm articulation) -->
+          <g id="abiyyuRightHandGroup" opacity="0.95">
+            <path d="M262 400 L238 318 L204 330 L224 400 Z" fill="#526450" />
+            <path d="M238 320 C242 302, 230 292, 214 294 C202 296, 196 308, 200 320 C203 330, 214 334, 226 332 Z" fill="#EFC7A7" stroke="#D3A27E" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+    </main>
+
+    <!-- Bottom Dialogue Panel -->
+    <section class="relative z-20 px-4 sm:px-8 pb-5 sm:pb-7">
+      <div class="max-w-3xl mx-auto bg-[#F5EFE6]/95 backdrop-blur-xl text-[#1D2F27] rounded-3xl border border-white/40 shadow-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3 py-1 rounded-full bg-[#1D2F27] text-[#F5EFE6] text-[11px] uppercase tracking-[0.18em] font-medium">
+              Abiyyu
+            </span>
+            <span id="speakingIndicator" class="hidden inline-flex items-center gap-2 text-[11px] text-[#4F685C] italic">
+              <span class="typing-wave inline-flex items-center gap-0.5 h-3.5"><span></span><span></span><span></span></span>
+              <span id="speakingText">sedang berbicara...</span>
+            </span>
+            <span id="intakeStepBadge" class="hidden sm:inline-flex text-[10px] uppercase tracking-[0.16em] text-[#5A6150] bg-[#1D2F27]/8 px-2.5 py-0.5 rounded-full">
+              Obrolan 1/8
+            </span>
+          </div>
+          <button
+            id="skipTypeBtn"
+            type="button"
+            class="hidden text-[11px] uppercase tracking-[0.16em] text-[#5A6150] hover:text-[#1D2F27] transition"
+          >
+            Lewati &raquo;
+          </button>
+        </div>
+
+        <!-- Typewriter Dialogue Bubble -->
+        <p id="dialogueText" class="text-sm sm:text-base leading-relaxed min-h-[3.25rem] text-[#1F2421]"></p>
+
+        <!-- Quick-Reply Choices -->
+        <div id="quickOptions" class="flex flex-wrap gap-2"></div>
+
+        <!-- Free-Text Composer -->
+        <form id="vnComposer" class="flex items-end gap-2.5 pt-2 border-t border-[#1D2F27]/10">
+          <textarea
+            id="vnInput"
+            rows="1"
+            placeholder="Tulis ceritamu dengan santai di sini..."
+            class="flex-1 rounded-2xl bg-white/80 border border-[#1D2F27]/15 px-4 py-2.5 text-sm text-[#1D2F27] placeholder:text-[#6B7062] focus:outline-none focus:border-[#1D2F27] resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-2xl bg-[#1D2F27] text-[#F5EFE6] text-xs uppercase tracking-[0.16em] font-medium hover:bg-[#2C4238] transition shrink-0"
+          >
+            Kirim
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Collapsible Chat History Drawer -->
+    <aside
+      id="historyDrawer"
+      class="history-drawer absolute top-0 right-0 bottom-0 w-full max-w-sm bg-[#16231D]/96 backdrop-blur-xl border-l border-white/10 z-30 flex flex-col text-[#F5EFE6]"
+      aria-label="Riwayat percakapan"
+    >
+      <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
+        <h3 class="font-serif text-xl">Riwayat Obrolan</h3>
+        <button id="closeHistoryBtn" type="button" class="text-xs text-[#E8DEC8] hover:text-white">Tutup &times;</button>
+      </div>
+      <div id="historyList" class="flex-1 overflow-y-auto p-5 space-y-3 text-xs leading-relaxed">
+        <p class="text-white/50 italic">Belum ada riwayat percakapan.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== PANEL ADMIN RAHASIA (HANYA ADMIN) ==================== -->
+  <div
+    id="adminOverlay"
+    class="welcome-overlay fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6 bg-[#0D1714]/80 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="adminTitle"
+  >
+    <div class="welcome-card relative w-full max-w-2xl max-h-[88vh] flex flex-col rounded-[2rem] bg-[#16241F] border border-[#F2EFE8]/15 shadow-2xl text-[#F2EFE8] overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-[#F2EFE8]/10 bg-black/15">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#B3C9BE]">Akses Terbatas</p>
+          <h2 id="adminTitle" class="font-serif text-2xl text-[#F2EFE8]">Panel Admin BiYu</h2>
+        </div>
+        <button id="closeAdminBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-white/10 text-xs hover:bg-white/20 transition">
+          Tutup &times;
+        </button>
+      </div>
+
+      <!-- Layar Login Admin -->
+      <div id="adminLoginView" class="p-7 sm:p-10 text-center space-y-4">
+        <p class="text-xs sm:text-sm text-[#F2EFE8]/75 max-w-sm mx-auto leading-relaxed">
+          Hanya admin (Abiyyu) yang dapat melihat isi pendaftaran dan cerita awal konseli.
+        </p>
+        <form id="adminLoginForm" class="max-w-xs mx-auto space-y-3 pt-2">
+          <input
+            id="adminPinInput"
+            type="password"
+            placeholder="Masukkan kata sandi admin..."
+            class="w-full rounded-xl bg-[#0F1916] border border-[#B3C9BE]/25 px-4 py-3 text-sm text-[#F2EFE8] text-center focus:outline-none focus:border-[#B97156]"
+          />
+          <p id="adminLoginError" class="hidden text-[11px] text-[#E6A28B]">Kata sandi kurang tepat. Coba lagi ya.</p>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-[#B97156] hover:bg-[#C67E63] text-[#F2EFE8] text-xs uppercase tracking-[0.2em] font-medium transition"
+          >
+            Masuk Panel Admin
+          </button>
+        </form>
+        <p class="text-[10px] text-[#B3C9BE]/55 pt-2">Kata sandi demo: <code class="px-1.5 py-0.5 rounded bg-white/10 text-[#E8DEC8]">biyu2026</code></p>
+      </div>
+
+      <!-- Layar Data Pendaftaran Admin -->
+      <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="px-6 py-3 flex items-center justify-between border-b border-white/10 text-xs text-[#B3C9BE]">
+          <span>Total masuk: <strong id="adminTotalCount" class="text-[#F2EFE8]">0</strong> pendaftar</span>
+          <button id="adminLogoutBtn" type="button" class="text-[11px] underline hover:text-[#F2EFE8]">Kunci Kembali</button>
+        </div>
+        <div id="adminSubmissionsList" class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+          <p class="text-xs text-white/50 italic text-center py-8">Belum ada pendaftaran yang masuk.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WELCOME POP-UP (MUNCUL SAAT PERTAMA KALI DIBUKA) ==================== -->
+  <div
+    id="welcomeOverlay"
+    class="welcome-overlay fixed inset-0 z-[60] flex items-center justify-center p-5 sm:p-6 bg-[#0D1714]/72 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="welcomeTitle"
+  >
+    <div class="welcome-card relative w-full max-w-md rounded-[2rem] bg-[#1B2C26]/95 border border-[#F2EFE8]/15 shadow-2xl p-7 sm:p-9 text-center text-[#F2EFE8] overflow-hidden grain-layer">
+      <div class="relative z-10 space-y-5">
+        <div class="mx-auto w-12 h-12 rounded-full bg-[#F2EFE8]/10 border border-[#F2EFE8]/15 flex items-center justify-center text-[#E8DEC8]">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <ellipse cx="18" cy="24" rx="13" ry="5" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.6" />
+            <ellipse cx="18" cy="24" rx="7.5" ry="2.8" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.9" />
+            <path d="M18 9 C18 9, 14.5 14.5, 14.5 17 C14.5 18.93 16.07 20.5 18 20.5 C19.93 20.5 21.5 18.93 21.5 17 C21.5 14.5 18 9 18 9 Z" fill="#F2EFE8" fill-opacity="0.9" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase tracking-[0.26em] text-[#B3C9BE]">Selamat Datang di BiYu</p>
+          <h2 id="welcomeTitle" class="font-serif text-3xl sm:text-4xl font-normal leading-tight text-[#F2EFE8]">
+            Apa yang bisa kami <span class="italic text-[#B3C9BE]">bantu hari ini?</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-[#F2EFE8]/75 leading-relaxed pt-1">
+            Kamu bisa langsung mengobrol dengan konselor Abiyyu untuk dibantu proses pendaftaran konseling BK, atau menjelajahi informasi layanan terlebih dahulu.
+          </p>
+        </div>
+
+        <div class="pt-3 flex flex-col gap-3">
+          <button
+            type="button"
+            id="welcomeChatBtn"
+            class="w-full py-3.5 px-5 rounded-xl bg-[#B97156] hover:bg-[#C67E63] text-[#F2EFE8] text-xs sm:text-sm font-medium tracking-wide border border-[#F2EFE8]/15 shadow-lg transition duration-500"
+          >
+            Ingin dibantu mendaftar proses konseling?
+          </button>
+          <button
+            type="button"
+            id="welcomeExploreBtn"
+            class="w-full py-3.5 px-5 rounded-xl bg-[#F2EFE8]/10 hover:bg-[#F2EFE8]/18 text-[#F2EFE8] text-xs sm:text-sm font-medium tracking-wide border border-[#F2EFE8]/20 transition duration-500"
+          >
+            Ingin mencari tau terlebih dahulu
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* ---------------------------------------------------------------
+         1. HERO WATER RIPPLE CANVAS (cursor + click/touch, serene speed)
+      --------------------------------------------------------------- */
+      const heroSection = document.getElementById('begin');
+      const rippleCanvas = document.getElementById('rippleCanvas');
+      const rCtx = rippleCanvas.getContext('2d');
+      let ripples = [];
+      let lastRippleTime = 0;
+
+      function resizeRippleCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = heroSection.getBoundingClientRect();
+        rippleCanvas.width = rect.width * dpr;
+        rippleCanvas.height = rect.height * dpr;
+        rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnRipple(x, y, maxRadius = 150, alpha = 0.24) {
+        ripples.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius,
+          alpha,
+          speed: 0.72 + Math.random() * 0.35
+        });
+        if (ripples.length > 26) ripples.shift();
+      }
+
+      function animateRipples() {
+        const rect = heroSection.getBoundingClientRect();
+        rCtx.clearRect(0, 0, rect.width, rect.height);
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += r.speed;
+          const progress = r.radius / r.maxRadius;
+          const currentAlpha = r.alpha * (1 - progress);
+
+          if (currentAlpha <= 0.005 || r.radius >= r.maxRadius) {
+            ripples.splice(i, 1);
+            continue;
+          }
+
+          rCtx.beginPath();
+          rCtx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          rCtx.strokeStyle = `rgba(218, 232, 224, ${currentAlpha.toFixed(3)})`;
+          rCtx.lineWidth = r.lineWidth;
+          rCtx.stroke();
+
+          if (r.radius > 16) {
+            rCtx.beginPath();
+            rCtx.arc(r.x, r.y, r.radius * 0.72, 0, Math.PI * 2);
+            rCtx.strokeStyle = `rgba(244, 241, 234, ${(currentAlpha * 0.42).toFixed(3)})`;
+            rCtx.lineWidth = 0.85;
+            rCtx.stroke();
+          }
+        }
+        requestAnimationFrame(animateRipples);
+      }
+
+      heroSection.addEventListener('pointermove', (e) => {
+        const now = performance.now();
+        if (now - lastRippleTime < 140) return;
+        lastRippleTime = now;
+        const rect = heroSection.getBoundingClientRect();
+        ripples.push({
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          radius: 8,
+          maxRadius: 135,
+          alpha: 0.22,
+          speed: 0.72 + Math.random() * 0.3,
+          lineWidth: 1.2
+        });
+        if (ripples.length > 26) ripples.shift();
+      });
+
+      heroSection.addEventListener('pointerdown', (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        ripples.push({
+          x,
+          y,
+          radius: 10,
+          maxRadius: 215,
+          alpha: 0.34,
+          speed: 0.9,
+          lineWidth: 1.5
+        });
+        setTimeout(() => {
+          ripples.push({
+            x,
+            y,
+            radius: 8,
+            maxRadius: 165,
+            alpha: 0.24,
+            speed: 0.72,
+            lineWidth: 1.15
+          });
+        }, 260);
+      });
+
+      window.addEventListener('resize', resizeRippleCanvas);
+      resizeRippleCanvas();
+      animateRipples();
+
+      /* ---------------------------------------------------------------
+         2. SCROLL REVEAL (UNHURRIED PACING)
+      --------------------------------------------------------------- */
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* ---------------------------------------------------------------
+         3. BOTTOM PILL NAV + GLOWING TRAVELING SCROLL DOT + SCROLL SPY
+      --------------------------------------------------------------- */
+      const scrollDot = document.getElementById('scrollDot');
+      const pillLinks = Array.from(document.querySelectorAll('.pill-link'));
+      const navSections = Array.from(document.querySelectorAll('section[data-nav]'));
+
+      function updateNavAndDot() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollDot.style.left = `${pct}%`;
+
+        const probe = scrollTop + window.innerHeight * 0.45;
+        let activeId = navSections[0]?.dataset.nav || 'begin';
+        for (const sec of navSections) {
+          if (sec.offsetTop <= probe) activeId = sec.dataset.nav;
+        }
+
+        pillLinks.forEach((link) => {
+          const isActive = link.dataset.target === activeId;
+          link.classList.toggle('bg-[#F5EFE6]', isActive);
+          link.classList.toggle('text-[#15201B]', isActive);
+          link.classList.toggle('text-[#F5EFE6]/72', !isActive);
+        });
+      }
+
+      window.addEventListener('scroll', updateNavAndDot, { passive: true });
+      window.addEventListener('resize', updateNavAndDot);
+      updateNavAndDot();
+
+      /* ---------------------------------------------------------------
+         4. FAQ ACCORDIONS
+      --------------------------------------------------------------- */
+      document.querySelectorAll('.accordion-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.accordion-item');
+          item.dataset.open = item.dataset.open === 'true' ? 'false' : 'true';
+        });
+      });
+
+      /* ---------------------------------------------------------------
+         5. SESSION SELECTION & LOCAL BOOKING PREVIEW (BK)
+      --------------------------------------------------------------- */
+      const bookSession = document.getElementById('bookSession');
+      const bookTopic = document.getElementById('bookTopic');
+      const bookTime = document.getElementById('bookTime');
+      const bookName = document.getElementById('bookName');
+      const bookNote = document.getElementById('bookNote');
+      const bookingForm = document.getElementById('bookingForm');
+      const previewCard = document.getElementById('bookingPreviewCard');
+
+      document.querySelectorAll('.select-session-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.session) bookSession.value = btn.dataset.session;
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = bookName.value.trim() || 'Sahabat BiYu';
+        const sessionVal = bookSession.value;
+        const topicVal = bookTopic.value;
+        const timeVal = bookTime.value;
+        const noteText = bookNote.value.trim();
+
+        document.getElementById('previewSession').textContent = sessionVal;
+        document.getElementById('previewName').textContent = nameVal;
+        document.getElementById('previewTopic').textContent = topicVal;
+        document.getElementById('previewTime').textContent = timeVal;
+        const noteWrap = document.getElementById('previewNoteWrap');
+        if (noteText) {
+          noteWrap.textContent = `"${noteText}"`;
+          noteWrap.classList.remove('hidden');
+        } else {
+          noteWrap.classList.add('hidden');
+        }
+        previewCard.classList.remove('hidden');
+        previewCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        saveSubmission({
+          source: 'Formulir Daftar',
+          name: nameVal,
+          topic: topicVal,
+          story: noteText || '-',
+          session: sessionVal,
+          time: timeVal
+        });
+      });
+
+      /* ---------------------------------------------------------------
+         5B. PANEL ADMIN & PENYIMPANAN PENDAFTARAN (IN-MEMORY)
+      --------------------------------------------------------------- */
+      const ADMIN_PASS = 'biyu2026';
+      const submissions = [];
+      let isAdminUnlocked = false;
+
+      const adminOverlay = document.getElementById('adminOverlay');
+      const adminLoginView = document.getElementById('adminLoginView');
+      const adminDashboardView = document.getElementById('adminDashboardView');
+      const adminLoginForm = document.getElementById('adminLoginForm');
+      const adminPinInput = document.getElementById('adminPinInput');
+      const adminLoginError = document.getElementById('adminLoginError');
+      const adminSubmissionsList = document.getElementById('adminSubmissionsList');
+      const adminTotalCount = document.getElementById('adminTotalCount');
+
+      function saveSubmission(entry) {
+        submissions.unshift({
+          ...entry,
+          createdAt: new Date().toLocaleString('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          })
+        });
+        renderAdminList();
+      }
+
+      function renderAdminList() {
+        adminTotalCount.textContent = String(submissions.length);
+        if (submissions.length === 0) {
+          adminSubmissionsList.innerHTML = '<p class="text-xs text-white/50 italic text-center py-8">Belum ada pendaftaran yang masuk.</p>';
+          return;
+        }
+        adminSubmissionsList.innerHTML = submissions
+          .map(
+            (item, i) => `
+          <div class="rounded-2xl bg-[#0F1916] border border-[#B3C9BE]/18 p-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-[#B97156]/25 text-[#E8DEC8] text-[10px] uppercase tracking-[0.14em]">${item.source}</span>
+                <strong class="text-sm text-[#F2EFE8]">${item.name}</strong>
+              </div>
+              <span class="text-[10px] text-[#B3C9BE]/70">#${submissions.length - i} &middot; ${item.createdAt}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-[#D7E0D9]">
+              <p><span class="text-[#B3C9BE]/65">Kontak:</span> ${item.contact || '-'}</p>
+              <p><span class="text-[#B3C9BE]/65">Bidang BK:</span> ${item.topic}</p>
+              <p><span class="text-[#B3C9BE]/65">Layanan:</span> ${item.session}</p>
+              <p><span class="text-[#B3C9BE]/65">Waktu:</span> ${item.time}</p>
+              <p><span class="text-[#B3C9BE]/65">Durasi/Dampak:</span> ${item.duration || '-'}</p>
+              <p><span class="text-[#B3C9BE]/65">Harapan:</span> ${item.goal || '-'}</p>
+            </div>
+            <p class="pt-2 border-t border-white/10 text-[#F2EFE8]/85 leading-relaxed">
+              <span class="text-[#B3C9BE]/65">Cerita awal:</span> ${item.story}
+            </p>
+          </div>`
+          )
+          .join('');
+      }
+
+      function openAdmin() {
+        adminOverlay.classList.add('is-open');
+        adminLoginError.classList.add('hidden');
+        if (isAdminUnlocked) {
+          adminLoginView.classList.add('hidden');
+          adminDashboardView.classList.remove('hidden');
+          renderAdminList();
+        } else {
+          adminLoginView.classList.remove('hidden');
+          adminDashboardView.classList.add('hidden');
+          setTimeout(() => adminPinInput.focus(), 120);
+        }
+      }
+
+      function closeAdmin() {
+        adminOverlay.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('.open-admin-btn').forEach((btn) => {
+        btn.addEventListener('click', openAdmin);
+      });
+      document.getElementById('closeAdminBtn').addEventListener('click', closeAdmin);
+      adminLoginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (adminPinInput.value.trim() === ADMIN_PASS) {
+          isAdminUnlocked = true;
+          adminPinInput.value = '';
+          adminLoginError.classList.add('hidden');
+          adminLoginView.classList.add('hidden');
+          adminDashboardView.classList.remove('hidden');
+          renderAdminList();
+        } else {
+          adminLoginError.classList.remove('hidden');
+        }
+      });
+      document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+        isAdminUnlocked = false;
+        adminLoginView.classList.remove('hidden');
+        adminDashboardView.classList.add('hidden');
+      });
+
+      /* ---------------------------------------------------------------
+         6. VISUAL NOVEL: MENGOBROL & PENDAFTARAN BK BERSAMA ABIYYU
+      --------------------------------------------------------------- */
+      const vnOverlay = document.getElementById('vnOverlay');
+      const vnStage = document.getElementById('vnStage');
+      const abiyyuStageWrap = document.getElementById('abiyyuStageWrap');
+      const emotionLabel = document.getElementById('emotionLabel');
+      const dialogueText = document.getElementById('dialogueText');
+      const quickOptionsEl = document.getElementById('quickOptions');
+      const speakingIndicator = document.getElementById('speakingIndicator');
+      const speakingText = document.getElementById('speakingText');
+      const intakeStepBadge = document.getElementById('intakeStepBadge');
+      const skipTypeBtn = document.getElementById('skipTypeBtn');
+      const historyDrawer = document.getElementById('historyDrawer');
+      const historyList = document.getElementById('historyList');
+      const vnComposer = document.getElementById('vnComposer');
+      const vnInput = document.getElementById('vnInput');
+
+      // SVG Face Parts
+      const browLeft = document.getElementById('browLeft');
+      const browRight = document.getElementById('browRight');
+      const eyeLeft = document.getElementById('eyeLeft');
+      const eyeRight = document.getElementById('eyeRight');
+      const pupilLeft = document.getElementById('pupilLeft');
+      const pupilRight = document.getElementById('pupilRight');
+      const shineLeft = document.getElementById('shineLeft');
+      const shineRight = document.getElementById('shineRight');
+      const eyeHappyLeft = document.getElementById('eyeHappyLeft');
+      const eyeHappyRight = document.getElementById('eyeHappyRight');
+      const blushLeft = document.getElementById('blushLeft');
+      const blushRight = document.getElementById('blushRight');
+      const mouthPath = document.getElementById('mouthPath');
+      const mouthFill = document.getElementById('mouthFill');
+
+      // Semua ekspresi dibuat ramah, lembut, tanpa kesan marah/kesal
+      const EMOTIONS = {
+        neutral: {
+          label: 'Tenang & Terbuka',
+          bg: 'linear-gradient(155deg, #273832 0%, #1F2B27 52%, #19211D 100%)',
+          browL: 'M138 156 Q152 149 166 154',
+          browR: 'M194 154 Q208 149 222 156',
+          mouthRest: 'M164 222 Q180 233 196 222',
+          blush: '0.24',
+          happyEyes: false,
+          gesture: 'gesture-warm'
+        },
+        listening: {
+          label: 'Mendengarkan Penuh',
+          bg: 'linear-gradient(155deg, #263A3B 0%, #1E2C2E 52%, #182224 100%)',
+          browL: 'M138 153 Q152 145 166 151',
+          browR: 'M194 151 Q208 145 222 153',
+          mouthRest: 'M165 223 Q180 232 195 223',
+          blush: '0.28',
+          happyEyes: false,
+          gesture: 'gesture-think'
+        },
+        thinking: {
+          label: 'Merangkai Refleksi',
+          bg: 'linear-gradient(155deg, #323B30 0%, #252C23 52%, #1D221B 100%)',
+          browL: 'M138 155 Q152 148 166 153',
+          browR: 'M194 152 Q208 146 222 154',
+          mouthRest: 'M165 223 Q180 230 195 223',
+          blush: '0.20',
+          happyEyes: false,
+          gesture: 'gesture-think'
+        },
+        happy: {
+          label: 'Hangat & Menyambut',
+          bg: 'linear-gradient(155deg, #344437 0%, #263329 52%, #1D271F 100%)',
+          browL: 'M138 151 Q152 142 166 149',
+          browR: 'M194 149 Q208 142 222 151',
+          mouthRest: 'M160 219 Q180 239 200 219',
+          blush: '0.38',
+          happyEyes: true,
+          gesture: 'gesture-wave'
+        },
+        empathy: {
+          label: 'Lembut & Berempati',
+          bg: 'linear-gradient(155deg, #3B3336 0%, #2B2426 52%, #201B1D 100%)',
+          browL: 'M138 156 Q152 149 166 151',
+          browR: 'M194 151 Q208 149 222 156',
+          mouthRest: 'M164 222 Q180 232 196 222',
+          blush: '0.34',
+          happyEyes: false,
+          gesture: 'gesture-warm'
+        }
+      };
+
+      const TALK_FRAMES = [
+        { d: 'M165 222 Q180 238 195 222 Q180 226 165 222 Z', fill: '#A85D51' },
+        { d: 'M164 223 Q180 231 196 223', fill: 'none' },
+        { d: 'M166 220 Q180 242 194 220 Q180 224 166 220 Z', fill: '#A85D51' },
+        { d: 'M168 222 Q180 234 192 222 Q180 225 168 222 Z', fill: '#C27467' },
+        { d: 'M163 221 Q180 235 197 221 Q180 224 163 221 Z', fill: '#B56B5E' }
+      ];
+
+      let currentEmotion = 'neutral';
+      let typingTimer = null;
+      let lipSyncTimer = null;
+      let listenIdleTimer = null;
+      let fullCurrentLine = '';
+      let lastOptions = [];
+      let history = [];
+      let isVnOpen = false;
+
+      // State Alur Intake / Pendaftaran Sambil Ngobrol (8 Langkah Standar BK)
+      const intakeState = {
+        step: 1,
+        name: '',
+        contact: '',
+        topic: '',
+        story: '',
+        duration: '',
+        goal: '',
+        session: '',
+        time: ''
+      };
+
+      function updateStepBadge() {
+        const current = Math.min(8, intakeState.step);
+        intakeStepBadge.textContent = `Obrolan ${current}/8`;
+      }
+
+      function setEmotion(name) {
+        const em = EMOTIONS[name] || EMOTIONS.neutral;
+        currentEmotion = name;
+        emotionLabel.textContent = em.label;
+        vnStage.style.background = em.bg;
+        browLeft.setAttribute('d', em.browL);
+        browRight.setAttribute('d', em.browR);
+        blushLeft.setAttribute('opacity', em.blush);
+        blushRight.setAttribute('opacity', em.blush);
+        mouthPath.setAttribute('d', em.mouthRest);
+        mouthFill.setAttribute('fill', 'none');
+        mouthFill.setAttribute('d', em.mouthRest);
+
+        abiyyuStageWrap.classList.remove('gesture-wave', 'gesture-think', 'gesture-warm');
+        if (em.gesture) abiyyuStageWrap.classList.add(em.gesture);
+
+        const showHappy = !!em.happyEyes;
+        eyeLeft.setAttribute('opacity', showHappy ? '0' : '1');
+        eyeRight.setAttribute('opacity', showHappy ? '0' : '1');
+        pupilLeft.setAttribute('opacity', showHappy ? '0' : '1');
+        pupilRight.setAttribute('opacity', showHappy ? '0' : '1');
+        shineLeft.setAttribute('opacity', showHappy ? '0' : '1');
+        shineRight.setAttribute('opacity', showHappy ? '0' : '1');
+        eyeHappyLeft.setAttribute('opacity', showHappy ? '1' : '0');
+        eyeHappyRight.setAttribute('opacity', showHappy ? '1' : '0');
+      }
+
+      // Natural blinking loop
+      setInterval(() => {
+        if (!isVnOpen) return;
+        if ((EMOTIONS[currentEmotion] || {}).happyEyes) return;
+        eyeLeft.setAttribute('ry', '1.2');
+        eyeRight.setAttribute('ry', '1.2');
+        pupilLeft.setAttribute('opacity', '0');
+        pupilRight.setAttribute('opacity', '0');
+        shineLeft.setAttribute('opacity', '0');
+        shineRight.setAttribute('opacity', '0');
+        setTimeout(() => {
+          eyeLeft.setAttribute('ry', '8');
+          eyeRight.setAttribute('ry', '8');
+          pupilLeft.setAttribute('opacity', '1');
+          pupilRight.setAttribute('opacity', '1');
+          shineLeft.setAttribute('opacity', '1');
+          shineRight.setAttribute('opacity', '1');
+        }, 160);
+      }, 4200);
+
+      function addHistory(sender, text) {
+        history.push({ sender, text });
+        historyList.innerHTML = history
+          .map(
+            (item) => `
+          <div class="rounded-2xl p-3.5 ${item.sender === 'Abiyyu' ? 'bg-white/10 text-[#F5EFE6]' : 'bg-[#E8DEC8]/20 text-[#E8DEC8] ml-6'}">
+            <p class="text-[10px] uppercase tracking-[0.18em] opacity-65 mb-1">${item.sender}</p>
+            <p>${item.text}</p>
+          </div>`
+          )
+          .join('');
+        historyList.scrollTop = historyList.scrollHeight;
+      }
+
+      function stopSpeaking() {
+        if (typingTimer) clearInterval(typingTimer);
+        if (lipSyncTimer) clearInterval(lipSyncTimer);
+        typingTimer = null;
+        lipSyncTimer = null;
+        speakingIndicator.classList.add('hidden');
+        skipTypeBtn.classList.add('hidden');
+        abiyyuStageWrap.classList.remove('is-speaking-nod');
+        const rest = (EMOTIONS[currentEmotion] || EMOTIONS.neutral).mouthRest;
+        mouthPath.setAttribute('d', rest);
+        mouthFill.setAttribute('fill', 'none');
+        mouthFill.setAttribute('d', rest);
+      }
+
+      function renderOptions(options) {
+        quickOptionsEl.innerHTML = '';
+        options.forEach((opt) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-4 py-2 rounded-full border border-[#1D2F27]/20 bg-white/75 text-xs text-[#1D2F27] hover:bg-[#1D2F27] hover:text-[#F5EFE6] transition duration-500';
+          btn.textContent = opt.label;
+          btn.addEventListener('click', () => handleUserMessage(opt.label));
+          quickOptionsEl.appendChild(btn);
+        });
+      }
+
+      function speak(text, emotion = 'neutral', options = []) {
+        stopSpeaking();
+        setEmotion(emotion);
+        updateStepBadge();
+        fullCurrentLine = text;
+        lastOptions = options;
+        dialogueText.textContent = '';
+        quickOptionsEl.innerHTML = '';
+        speakingText.textContent = 'sedang berbicara...';
+        speakingIndicator.classList.remove('hidden');
+        skipTypeBtn.classList.remove('hidden');
+        abiyyuStageWrap.classList.add('is-speaking-nod');
+
+        addHistory('Abiyyu', text);
+
+        let idx = 0;
+        let frameIdx = 0;
+
+        lipSyncTimer = setInterval(() => {
+          const frame = TALK_FRAMES[frameIdx % TALK_FRAMES.length];
+          mouthPath.setAttribute('d', frame.d);
+          mouthFill.setAttribute('d', frame.d);
+          mouthFill.setAttribute('fill', frame.fill);
+          frameIdx += 1;
+        }, 145);
+
+        typingTimer = setInterval(() => {
+          idx += 1;
+          dialogueText.textContent = text.slice(0, idx);
+          if (idx >= text.length) {
+            stopSpeaking();
+            renderOptions(options);
+          }
+        }, 30);
+      }
+
+      // Alur percakapan 8 langkah yang hangat, mengalir, dan profesional (BK)
+      function handleUserMessage(rawText) {
+        const text = rawText.trim();
+        if (!text) return;
+        addHistory('Kamu', text);
+        vnInput.value = '';
+        abiyyuStageWrap.classList.remove('is-listening-typing');
+
+        const step = intakeState.step;
+
+        if (step === 1) {
+          intakeState.name = text;
+          intakeState.step = 2;
+          speak(
+            `Salam kenal ya, ${intakeState.name}. Makasih sudah mampir ke BiYu. Supaya nanti Abiyyu bisa menghubungimu untuk konfirmasi jadwal, boleh bagi nomor WhatsApp atau email yang paling nyaman buatmu?`,
+            'happy',
+            [
+              { label: 'Lewati dulu, lanjut cerita' }
+            ]
+          );
+        } else if (step === 2) {
+          intakeState.contact = text.toLowerCase().includes('lewati') ? '-' : text;
+          intakeState.step = 3;
+          speak(
+            `Siap, ${intakeState.name}. Semua ceritamu aman dengan Asas Kerahasiaan BK ya. Ngomong-ngomong, bidang apa yang paling dekat dengan apa yang sedang kamu rasakan sekarang?`,
+            'listening',
+            [
+              { label: 'Pribadi (emosi / kepercayaan diri)' },
+              { label: 'Sosial (pertemanan / keluarga)' },
+              { label: 'Belajar (fokus / manajemen waktu)' },
+              { label: 'Karier (jurusan / masa depan)' }
+            ]
+          );
+        } else if (step === 3) {
+          intakeState.topic = text;
+          intakeState.step = 4;
+          speak(
+            `Oke, tentang ${intakeState.topic} ya. Tidak perlu dirangkai rapi kok—cerita sedikit saja, hal apa yang paling mengganjal pikiranmu belakangan ini?`,
+            'empathy',
+            [
+              { label: 'Merasa lelah dan kewalahan' },
+              { label: 'Bingung harus mulai dari mana' },
+              { label: 'Ingin didengar tanpa dihakimi' }
+            ]
+          );
+        } else if (step === 4) {
+          intakeState.story = text;
+          intakeState.step = 5;
+          speak(
+            `Makasih sudah berani jujur dan berbagi itu, ${intakeState.name}. Wajar banget rasanya terasa berat. Kira-kira sudah berapa lama kondisi ini berlangsung dan seberapa mengganggu keseharianmu?`,
+            'empathy',
+            [
+              { label: 'Baru beberapa minggu terakhir' },
+              { label: 'Sudah beberapa bulan, cukup mengganggu' },
+              { label: 'Sudah lama, ingin segera diurai' }
+            ]
+          );
+        } else if (step === 5) {
+          intakeState.duration = text;
+          intakeState.step = 6;
+          speak(
+            `Mengerti sekali. Nah, dari sesi konseling nanti, perubahan atau hal apa yang paling kamu harapkan bisa didapat?`,
+            'thinking',
+            [
+              { label: 'Lebih tenang dan lega' },
+              { label: 'Punya arah atau solusi yang jelas' },
+              { label: 'Belajar mengelola emosi & waktu' }
+            ]
+          );
+        } else if (step === 6) {
+          intakeState.goal = text;
+          intakeState.step = 7;
+          speak(
+            `Harapan yang baik sekali, ${intakeState.name}. Biar kita bisa bahas lebih dalam dan lega di sesi langsung, layanan BK mana yang paling nyaman buatmu?`,
+            'neutral',
+            [
+              { label: 'Konseling Individual (Privat)' },
+              { label: 'Bimbingan / Konseling Kelompok' },
+              { label: 'Bimbingan Belajar & Karier' }
+            ]
+          );
+        } else if (step === 7) {
+          intakeState.session = text;
+          intakeState.step = 8;
+          speak(
+            `Oke, pilihan yang pas! Terakhir nih, waktu mana yang biasanya paling senggang dan tenang buatmu untuk sesi?`,
+            'happy',
+            [
+              { label: 'Pagi · 09:00 WIB' },
+              { label: 'Siang · 13:30 WIB' },
+              { label: 'Sore · 16:00 WIB' },
+              { label: 'Malam · 20:00 WIB' }
+            ]
+          );
+        } else if (step === 8) {
+          intakeState.time = text;
+          intakeState.step = 9;
+          saveSubmission({
+            source: 'Obrolan Abiyyu',
+            name: intakeState.name || 'Sahabat BiYu',
+            contact: intakeState.contact || '-',
+            topic: intakeState.topic || '-',
+            story: intakeState.story || '-',
+            duration: intakeState.duration || '-',
+            goal: intakeState.goal || '-',
+            session: intakeState.session || '-',
+            time: intakeState.time || '-'
+          });
+          speak(
+            `Terima kasih banyak, ${intakeState.name}. Cerita awal dan preferensi jadwalmu sudah Abiyyu catat dengan rapi di ruang aman BiYu. Nanti kita lanjutkan dengan tenang di sesi ${intakeState.session} pada waktu ${intakeState.time} ya.`,
+            'happy',
+            [
+              { label: 'Mulai obrolan baru' }
+            ]
+          );
+        } else {
+          if (text.toLowerCase().includes('baru')) {
+            intakeState.step = 1;
+            intakeState.name = '';
+            intakeState.contact = '';
+            intakeState.topic = '';
+            intakeState.story = '';
+            intakeState.duration = '';
+            intakeState.goal = '';
+            intakeState.session = '';
+            intakeState.time = '';
+            speak(
+              'Halo lagi! Yuk kita mulai dengan santai. Sebelumnya, boleh Abiyyu tahu nama panggilanmu?',
+              'happy',
+              []
+            );
+          } else {
+            speak(
+              'Aku masih di sini mendengarkanmu. Kalau ada tambahan catatan sebelum sesi kita, silakan tulis saja ya.',
+              'listening',
+              [
+                { label: 'Mulai obrolan baru' }
+              ]
+            );
+          }
+        }
+      }
+
+      // Animasi mendengarkan aktif saat user mengetik
+      vnInput.addEventListener('input', () => {
+        if (!isVnOpen) return;
+        abiyyuStageWrap.classList.add('is-listening-typing');
+        speakingText.textContent = 'sedang mendengarkan...';
+        speakingIndicator.classList.remove('hidden');
+        if (listenIdleTimer) clearTimeout(listenIdleTimer);
+        listenIdleTimer = setTimeout(() => {
+          abiyyuStageWrap.classList.remove('is-listening-typing');
+          if (!typingTimer) speakingIndicator.classList.add('hidden');
+        }, 1600);
+      });
+
+      skipTypeBtn.addEventListener('click', () => {
+        stopSpeaking();
+        dialogueText.textContent = fullCurrentLine;
+        renderOptions(lastOptions);
+      });
+
+      vnComposer.addEventListener('submit', (e) => {
+        e.preventDefault();
+        handleUserMessage(vnInput.value);
+      });
+
+      vnInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleUserMessage(vnInput.value);
+        }
+      });
+
+      function openVn() {
+        isVnOpen = true;
+        vnOverlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        if (history.length === 0) {
+          speak(
+            'Halo, selamat datang di BiYu. Aku Abiyyu, konselor BK-mu. Tidak perlu buru-buru—sebelum kita ngobrol santai, siapa nama panggilanmu?',
+            'happy',
+            []
+          );
+        }
+      }
+
+      function closeVn() {
+        isVnOpen = false;
+        stopSpeaking();
+        vnOverlay.classList.remove('is-open');
+        historyDrawer.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-vn-btn').forEach((btn) => {
+        btn.addEventListener('click', openVn);
+      });
+      document.getElementById('closeVnBtn').addEventListener('click', closeVn);
+      document.getElementById('toggleHistoryBtn').addEventListener('click', () => {
+        historyDrawer.classList.toggle('is-open');
+      });
+      document.getElementById('closeHistoryBtn').addEventListener('click', () => {
+        historyDrawer.classList.remove('is-open');
+      });
+
+      /* ---------------------------------------------------------------
+         7. WELCOME POP-UP (MUNCUL SAAT PERTAMA KALI DIBUKA)
+      --------------------------------------------------------------- */
+      const welcomeOverlay = document.getElementById('welcomeOverlay');
+      const welcomeChatBtn = document.getElementById('welcomeChatBtn');
+      const welcomeExploreBtn = document.getElementById('welcomeExploreBtn');
+
+      function openWelcome() {
+        welcomeOverlay.classList.add('is-open');
+      }
+
+      function closeWelcome() {
+        welcomeOverlay.classList.remove('is-open');
+      }
+
+      welcomeChatBtn.addEventListener('click', () => {
+        closeWelcome();
+        setTimeout(openVn, 250);
+      });
+
+      welcomeExploreBtn.addEventListener('click', closeWelcome);
+
+      // Tampilkan pop-up penyambutan dengan jeda lembut saat halaman selesai dimuat
+      setTimeout(openWelcome, 450);
+    })();
+  </script>
+</body>
+</html>
